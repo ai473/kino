@@ -1,0 +1,262 @@
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  .header { padding: 1.25rem 1.25rem 0.75rem; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .header-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .title { font-size: 17px; font-weight: 500; color: var(--color-text-primary); }
+  .subtitle { font-size: 13px; color: var(--color-text-secondary); margin-top: 3px; }
+  .badge { font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: 20px; white-space: nowrap; background: var(--color-background-success); color: var(--color-text-success); }
+  .tabs { display: flex; gap: 4px; padding: 0.75rem 1.25rem 0; flex-wrap: wrap; }
+  .tab { font-size: 13px; padding: 5px 12px; border-radius: var(--border-radius-md); cursor: pointer; border: 0.5px solid transparent; color: var(--color-text-secondary); background: transparent; }
+  .tab.active { background: var(--color-background-secondary); color: var(--color-text-primary); border-color: var(--color-border-tertiary); font-weight: 500; }
+  .section { padding: 0.75rem 1.25rem; }
+  .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 1rem; }
+  .stat-card { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 12px; text-align: center; }
+  .stat-num { font-size: 22px; font-weight: 500; color: var(--color-text-primary); }
+  .stat-label { font-size: 11px; color: var(--color-text-secondary); margin-top: 2px; }
+  .list-item { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 0.5px solid var(--color-border-tertiary); gap: 8px; }
+  .list-item:last-child { border-bottom: none; }
+  .item-name { font-size: 14px; color: var(--color-text-primary); flex: 1; min-width: 0; }
+  .item-note { font-size: 12px; color: var(--color-text-secondary); margin-top: 1px; }
+  .right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .count-pill { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 24px; padding: 0 8px; border-radius: 20px; font-size: 12px; font-weight: 500; background: var(--color-background-secondary); color: var(--color-text-primary); border: 0.5px solid var(--color-border-tertiary); }
+  .count-pill.big { background: var(--color-background-info); color: var(--color-text-info); }
+  .status-tag { font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 20px; white-space: nowrap; }
+  .s-maybe { background: var(--color-background-warning); color: var(--color-text-warning); }
+  .s-wrote { background: var(--color-background-secondary); color: var(--color-text-secondary); border: 0.5px solid var(--color-border-tertiary); }
+  .s-none { background: transparent; color: var(--color-text-tertiary); border: 0.5px solid var(--color-border-tertiary); }
+  .s-skip { background: var(--color-background-secondary); color: var(--color-text-tertiary); border: 0.5px solid var(--color-border-tertiary); }
+  .section-label { font-size: 11px; font-weight: 500; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.05em; margin: 14px 0 4px; }
+  .section-label:first-child { margin-top: 0; }
+  .divider { height: 0.5px; background: var(--color-border-tertiary); margin: 4px 0; }
+  .total-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0 4px; }
+  .total-label { font-size: 14px; font-weight: 500; color: var(--color-text-primary); }
+  .total-num { font-size: 16px; font-weight: 500; color: var(--color-text-primary); }
+  .info-block { border-radius: var(--border-radius-md); padding: 10px 12px; margin-bottom: 12px; font-size: 13px; }
+  .info-warning { background: var(--color-background-warning); color: var(--color-text-warning); }
+  .pane { display: none; }
+  .pane.active { display: block; }
+</style>
+
+<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Список присутніх на показі фільму Біллі Айліш 9.05</h2>
+
+<div class="header">
+  <div class="header-top">
+    <div>
+      <div class="title"><i class="ti ti-movie" aria-hidden="true" style="font-size:16px;vertical-align:-2px;margin-right:6px"></i>Біллі Айліш — показ 9.05</div>
+      <div class="subtitle">Субота, 15:35 · Планета кіно у Блокбастері, зала 8</div>
+    </div>
+    <span class="badge">підтверджено</span>
+  </div>
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('all')">Всі</button>
+    <button class="tab" onclick="switchTab('artists')">Артисти</button>
+    <button class="tab" onclick="switchTab('community')">Ком'юніті</button>
+    <button class="tab" onclick="switchTab('thinking')">Думають</button>
+    <button class="tab" onclick="switchTab('declined')">Відмова</button>
+    <button class="tab" onclick="switchTab('other')">Інше</button>
+  </div>
+</div>
+
+<div class="section">
+
+  <!-- ALL -->
+  <div id="pane-all" class="pane active">
+    <div class="summary-grid">
+      <div class="stat-card"><div class="stat-num">46</div><div class="stat-label">Артисти</div></div>
+      <div class="stat-card"><div class="stat-num">53</div><div class="stat-label">Ком'юніті</div></div>
+      <div class="stat-card"><div class="stat-num">99</div><div class="stat-label">Разом</div></div>
+    </div>
+    <div class="info-block info-warning"><i class="ti ti-clock" aria-hidden="true" style="font-size:14px;vertical-align:-2px;margin-right:4px"></i>Ще думають / очікуємо відповідь — потенційно 8+ осіб. Детальніше у вкладці «Думають».</div>
+  </div>
+
+  <!-- ARTISTS -->
+  <div id="pane-artists" class="pane">
+    <div class="section-label">Підтверджено · «Буде»</div>
+    <div class="list-item"><span class="item-name">pomitni</span><span class="count-pill big">20</span></div>
+    <div class="list-item"><span class="item-name">The Soul Delusion</span><span class="count-pill">5</span></div>
+    <div class="list-item"><span class="item-name">LAUD</span><span class="count-pill">4</span></div>
+    <div class="list-item"><span class="item-name">NOTA CLÜB / VERTUHA</span><span class="count-pill">2</span></div>
+    <div class="list-item"><span class="item-name">Уляна Шуба</span><span class="count-pill">2</span></div>
+    <div class="list-item"><span class="item-name">Kateryna Rohova</span><span class="count-pill">2</span></div>
+    <div class="list-item"><span class="item-name">M1SHKA</span><span class="count-pill">1</span></div>
+    <div class="list-item"><span class="item-name">Я Тоня (буде Сем)</span><span class="count-pill">1</span></div>
+    <div class="list-item"><span class="item-name">Iryna Gorova</span><span class="count-pill">1</span></div>
+    <div class="list-item"><span class="item-name">Liza Bibikova</span><span class="count-pill">1</span></div>
+    <div class="list-item"><span class="item-name">NAZVA</span><span class="count-pill">1</span></div>
+    <div class="list-item"><span class="item-name">Deli Kate</span><span class="count-pill">1</span></div>
+    <div class="list-item"><span class="item-name">MOISHE</span><span class="count-pill">1</span></div>
+    <div class="list-item"><span class="item-name">IRYN</span><span class="count-pill">1</span></div>
+    <div class="list-item"><span class="item-name">Мішель</span><span class="count-pill">1</span></div>
+    <div class="list-item"><span class="item-name">Alice Change</span><span class="count-pill">1</span></div>
+    <div class="list-item"><span class="item-name">Женя Кот</span><span class="count-pill">1</span></div>
+    <div class="divider"></div>
+    <div class="total-row"><span class="total-label">Всього артистів</span><span class="total-num">46 осіб</span></div>
+  </div>
+
+  <!-- COMMUNITY -->
+  <div id="pane-community" class="pane">
+    <div class="section-label">Підтверджено · «Буде»</div>
+    <div class="list-item"><span class="item-name">На її основі</span><span class="count-pill">15</span></div>
+    <div class="list-item"><span class="item-name">Спілка</span><span class="count-pill">4</span></div>
+    <div class="list-item"><span class="item-name">Саша Кондратенко — Оріджин</span><span class="count-pill">3</span></div>
+    <div class="list-item"><span class="item-name">Ізмаіл Осбанов — Вектор</span><span class="count-pill">3</span></div>
+    <div class="list-item"><span class="item-name">Музвар (Донцов та Юліан)</span><span class="count-pill">2</span></div>
+    <div class="list-item"><span class="item-name">Форбс Настя</span><span class="count-pill">2</span></div>
+    <div class="list-item"><span class="item-name">Мьюзік Експорт Юкрейн</span><span class="count-pill">2</span></div>
+    <div class="list-item"><span class="item-name">Уклон</span><span class="count-pill">2</span></div>
+    <div class="list-item"><span class="item-name">Мегого мюзік</span><span class="count-pill">2</span></div>
+    <div class="list-item"><span class="item-name">Сцена UA</span><span class="count-pill">2</span></div>
+    <div class="list-item"><span class="item-name">DTF</span><span class="count-pill">2</span></div>
+    <div class="list-item"><span class="item-name">Таня Семіонова (Євробачення)</span><span class="count-pill">2</span></div>
+    <div class="list-item"><span class="item-name">Оксана Гейдар (обозреватель) +1</span><span class="count-pill">2</span></div>
+    <div class="list-item"><span class="item-name">Тетяна Вітязь (Viva) +1</span><span class="count-pill">2</span></div>
+    <div class="list-item"><span class="item-name">Людмила Балан (дайв діскавері)</span><span class="count-pill">2</span></div>
+    <div class="list-item"><span class="item-name">азов</span><span class="count-pill">1</span></div>
+    <div class="list-item"><span class="item-name">Ковальська</span><span class="count-pill">1</span></div>
+    <div class="list-item"><span class="item-name">СенсХаб (Владислав)</span><span class="count-pill">1</span></div>
+    <div class="list-item"><span class="item-name">Натела Кірс</span><span class="count-pill">1</span></div>
+    <div class="list-item"><span class="item-name">Денис Казван (Уклон)</span><span class="count-pill">1</span></div>
+    <div class="list-item"><span class="item-name">Рбк</span><span class="count-pill">1</span></div>
+    <div class="divider"></div>
+    <div class="total-row"><span class="total-label">Всього ком'юніті</span><span class="total-num">53 особи</span></div>
+  </div>
+
+  <!-- THINKING -->
+  <div id="pane-thinking" class="pane">
+    <div class="section-label">Артисти</div>
+    <div class="list-item">
+      <div><div class="item-name">Юля Юріна</div></div>
+      <div class="right"><span class="count-pill">3</span><span class="status-tag s-maybe">думає</span></div>
+    </div>
+    <div class="list-item">
+      <div><div class="item-name">DOROFEEVA</div></div>
+      <div class="right"><span class="count-pill">3</span><span class="status-tag s-maybe">думає</span></div>
+    </div>
+    <div class="section-label">Ком'юніті</div>
+    <div class="list-item">
+      <div><div class="item-name">Валєра (Бадоєв)</div></div>
+      <div class="right"><span class="count-pill">1</span><span class="status-tag s-maybe">думає</span></div>
+    </div>
+    <div class="list-item">
+      <div><div class="item-name">Юля Атлас</div></div>
+      <div class="right"><span class="count-pill">1</span><span class="status-tag s-maybe">думає</span></div>
+    </div>
+    <div class="list-item">
+      <div><div class="item-name">Тимчик (тг канал)</div></div>
+      <div class="right"><span class="status-tag s-maybe">думає</span></div>
+    </div>
+    <div class="list-item">
+      <div><div class="item-name">Віледж</div></div>
+      <div class="right"><span class="status-tag s-maybe">думає</span></div>
+    </div>
+  </div>
+
+  <!-- DECLINED -->
+  <div id="pane-declined" class="pane">
+    <div class="section-label">Артисти</div>
+    <div class="list-item"><span class="item-name">LOVERA BREAUX</span></div>
+    <div class="list-item"><span class="item-name">Кажанна</span></div>
+    <div class="list-item"><span class="item-name">Lera Mandzuk</span></div>
+    <div class="list-item"><span class="item-name">IHRYK</span></div>
+    <div class="list-item"><span class="item-name">Женя Галич</span></div>
+    <div class="list-item"><span class="item-name">ФІОЛЕТ</span></div>
+    <div class="list-item"><span class="item-name">Levyy MC</span></div>
+    <div class="list-item"><span class="item-name">Phil It</span></div>
+    <div class="list-item"><span class="item-name">Твій зайчик пише</span></div>
+    <div class="list-item"><span class="item-name">Bulovinova</span></div>
+    <div class="list-item"><span class="item-name">beshket</span></div>
+    <div class="list-item"><span class="item-name">Love, Mary</span></div>
+    <div class="list-item"><span class="item-name">OTOY</span></div>
+    <div class="list-item"><span class="item-name">MARIE HELLSTEIN</span></div>
+    <div class="list-item"><span class="item-name">PROBLEMA</span></div>
+    <div class="list-item"><span class="item-name">GRABAR</span></div>
+    <div class="list-item"><span class="item-name">DENOMA</span></div>
+    <div class="list-item"><span class="item-name">No Time For Swing</span></div>
+    <div class="list-item"><span class="item-name">Stage Rockers</span></div>
+    <div class="list-item"><span class="item-name">Tumazar</span></div>
+    <div class="list-item"><span class="item-name">Oi FUSK</span></div>
+    <div class="list-item"><span class="item-name">Kler</span></div>
+    <div class="list-item"><span class="item-name">Africa Records</span></div>
+    <div class="section-label">Ком'юніті</div>
+    <div class="list-item"><span class="item-name">Влад Болсун</span></div>
+    <div class="list-item"><span class="item-name">Руслан Гутніков</span></div>
+    <div class="list-item"><span class="item-name">Яріма</span></div>
+    <div class="list-item"><span class="item-name">Євген Філатов</span></div>
+    <div class="list-item"><span class="item-name">Сквот</span></div>
+    <div class="list-item"><span class="item-name">Нагорняк</span></div>
+    <div class="list-item"><span class="item-name">Лірум</span></div>
+    <div class="list-item"><span class="item-name">Бадоєв</span></div>
+    <div class="list-item"><span class="item-name">Махов</span></div>
+    <div class="list-item"><span class="item-name">Джані</span></div>
+    <div class="list-item"><span class="item-name">Вініла ком</span></div>
+    <div class="list-item"><span class="item-name">Байнонс</span></div>
+    <div class="list-item"><span class="item-name">Пума</span></div>
+    <div class="list-item"><span class="item-name">Самсунг</span></div>
+    <div class="list-item"><span class="item-name">Кураж</span></div>
+    <div class="list-item"><span class="item-name">Єгермайстер</span></div>
+    <div class="list-item"><span class="item-name">Юля з Артилерії</span></div>
+    <div class="list-item"><span class="item-name">Максим Сердюк</span></div>
+    <div class="list-item"><span class="item-name">Ірина Євчик КМБС</span></div>
+    <div class="list-item"><span class="item-name">Віталій Гордієнко</span></div>
+    <div class="list-item"><span class="item-name">Саша Потупа</span></div>
+  </div>
+
+  <!-- OTHER -->
+  <div id="pane-other" class="pane">
+    <div class="section-label">Артисти · написав</div>
+    <div class="list-item">
+      <div><div class="item-name">Саратський Дмитро (альбом ДНК)</div></div>
+      <div class="right"><span class="status-tag s-wrote">написав</span></div>
+    </div>
+    <div class="list-item">
+      <div><div class="item-name">Lida Lee</div></div>
+      <div class="right"><span class="status-tag s-wrote">написав</span></div>
+    </div>
+    <div class="list-item">
+      <div><div class="item-name">POSITIFF</div></div>
+      <div class="right"><span class="status-tag s-wrote">написав</span></div>
+    </div>
+    <div class="section-label">Артисти · без статусу</div>
+    <div class="list-item">
+      <div><div class="item-name">The Alibi Sisters</div></div>
+      <div class="right"><span class="count-pill">1</span><span class="status-tag s-none">без статусу</span></div>
+    </div>
+    <div class="list-item"><div><div class="item-name">Dima PROKOPOV</div></div><div class="right"><span class="status-tag s-none">без статусу</span></div></div>
+    <div class="list-item"><div><div class="item-name">MYTRO</div></div><div class="right"><span class="status-tag s-none">без статусу</span></div></div>
+    <div class="list-item"><div><div class="item-name">ТОНКА</div></div><div class="right"><span class="status-tag s-none">без статусу</span></div></div>
+    <div class="list-item"><div><div class="item-name">Artistka Chuprynenko</div></div><div class="right"><span class="status-tag s-none">без статусу</span></div></div>
+    <div class="section-label">Артисти · не потрібно запрошувати</div>
+    <div class="list-item"><div><div class="item-name">Андрій Беляєв</div></div><div class="right"><span class="status-tag s-skip">не запрошувати</span></div></div>
+    <div class="list-item"><div><div class="item-name">DEFF x MILL</div></div><div class="right"><span class="status-tag s-skip">не запрошувати</span></div></div>
+    <div class="list-item"><div><div class="item-name">Alesson</div></div><div class="right"><span class="status-tag s-skip">не запрошувати</span></div></div>
+    <div class="list-item"><div><div class="item-name">Krechet</div></div><div class="right"><span class="status-tag s-skip">не запрошувати</span></div></div>
+    <div class="list-item"><div><div class="item-name">Денис Соколов</div></div><div class="right"><span class="status-tag s-skip">не запрошувати</span></div></div>
+    <div class="list-item"><div><div class="item-name">Aniel Arin</div></div><div class="right"><span class="status-tag s-skip">не запрошувати</span></div></div>
+    <div class="list-item"><div><div class="item-name">Mari Cheba</div></div><div class="right"><span class="status-tag s-skip">не запрошувати</span></div></div>
+    <div class="list-item"><div><div class="item-name">The Oleg</div></div><div class="right"><span class="status-tag s-skip">не запрошувати</span></div></div>
+    <div class="section-label">Ком'юніті · написали</div>
+    <div class="list-item"><div><div class="item-name">Юніт сіті</div></div><div class="right"><span class="status-tag s-wrote">написала</span></div></div>
+    <div class="list-item"><div><div class="item-name">Кукрі</div></div><div class="right"><span class="status-tag s-wrote">написала</span></div></div>
+    <div class="list-item"><div><div class="item-name">Ти Київ</div></div><div class="right"><span class="status-tag s-wrote">написала</span></div></div>
+    <div class="list-item"><div><div class="item-name">Вява</div></div><div class="right"><span class="status-tag s-wrote">написала</span></div></div>
+    <div class="list-item"><div><div class="item-name">ММР</div></div><div class="right"><span class="status-tag s-wrote">написала</span></div></div>
+    <div class="list-item"><div><div class="item-name">Сенат</div></div><div class="right"><span class="status-tag s-wrote">написала</span></div></div>
+    <div class="list-item"><div><div class="item-name">Інна Гордієнко (оглядач фільмів)</div></div><div class="right"><span class="status-tag s-wrote">написала</span></div></div>
+    <div class="list-item"><div><div class="item-name">Цукренко</div></div><div class="right"><span class="status-tag s-wrote">написала</span></div></div>
+    <div class="list-item"><div><div class="item-name">Інсайдер</div></div><div class="right"><span class="status-tag s-wrote">написала</span></div></div>
+    <div class="list-item"><div><div class="item-name">Фокус</div></div><div class="right"><span class="status-tag s-wrote">написала</span></div></div>
+    <div class="list-item"><div><div class="item-name">Артем Беседа (подкаст бесідамедіа)</div></div><div class="right"><span class="status-tag s-wrote">написала</span></div></div>
+    <div class="list-item"><div><div class="item-name">Світ ТВ</div></div><div class="right"><span class="status-tag s-wrote">написала</span></div></div>
+  </div>
+
+</div>
+
+<script>
+function switchTab(id) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
+  document.querySelector('[onclick="switchTab(\'' + id + '\')"]').classList.add('active');
+  document.getElementById('pane-' + id).classList.add('active');
+}
+</script>
